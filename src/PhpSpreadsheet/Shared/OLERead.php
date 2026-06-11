@@ -262,20 +262,20 @@ class OLERead
             $upName = strtoupper($name);
 
             // Workbook directory entry (BIFF5 uses Book, BIFF8 uses Workbook)
-            if (($upName === 'WORKBOOK') || ($upName === 'BOOK')) {
+            if ($type === 2 && (($upName === 'WORKBOOK') || ($upName === 'BOOK'))) {
                 $this->wrkbook = count($this->props) - 1;
-            } elseif ($upName === 'ROOT ENTRY' || $upName === 'R') {
+            } elseif ($type === 5 && ($upName === 'ROOT ENTRY' || $upName === 'R')) {
                 // Root entry
                 $this->rootentry = count($this->props) - 1;
             }
 
             // Summary information
-            if ($name == chr(5) . 'SummaryInformation') {
+            if ($type === 2 && $name == chr(5) . 'SummaryInformation') {
                 $this->summaryInformation = count($this->props) - 1;
             }
 
             // Additional Document Summary information
-            if ($name == chr(5) . 'DocumentSummaryInformation') {
+            if ($type === 2 && $name == chr(5) . 'DocumentSummaryInformation') {
                 $this->documentSummaryInformation = count($this->props) - 1;
             }
 
